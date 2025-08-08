@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Tamales</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#3498db">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app-container">
+        <header>
+            <img src="tamalito.png" alt="Tamalito" id="header-logo">
+            <h1>Calculadora de Tamales</h1>
+        </header>
+        <main>
+            <section id="predefined-products">
+                <div class="section-header">
+                    <h2>Productos</h2>
+                    <button id="edit-stock-btn">✏️ Editar Inventario</button>
+                </div>
+                <div class="product-buttons">
+                    <button class="product-btn" data-name="Verde" data-price="19" data-stock="20">
+                        <span class="product-btn-name">Verde</span>
+                        <span class="product-btn-price">$19</span>
+                        <span class="product-btn-stock"></span>
+                    </button>
+                    <button class="product-btn" data-name="Rajas" data-price="19" data-stock="20">
+                        <span class="product-btn-name">Rajas</span>
+                        <span class="product-btn-price">$19</span>
+                        <span class="product-btn-stock"></span>
+                    </button>
+                    <button class="product-btn" data-name="Mole" data-price="19" data-stock="20">
+                        <span class="product-btn-name">Mole</span>
+                        <span class="product-btn-price">$19</span>
+                        <span class="product-btn-stock"></span>
+                    </button>
+                    <button class="product-btn" data-name="Dulce Pasas" data-price="19" data-stock="20">
+                        <span class="product-btn-name">Dulce Pasas</span>
+                        <span class="product-btn-price">$19</span>
+                        <span class="product-btn-stock"></span>
+                    </button>
+                    <button class="product-btn" data-name="Dulce Piña" data-price="19" data-stock="20">
+                        <span class="product-btn-name">Dulce Piña</span>
+                        <span class="product-btn-price">$19</span>
+                        <span class="product-btn-stock"></span>
+                    </button>
+                    <button class="product-btn" data-name="Champiñones" data-price="22" data-stock="15">
+                        <span class="product-btn-name">Champiñones</span>
+                        <span class="product-btn-price">$22</span>
+                        <span class="product-btn-stock"></span>
+                    </button>
+                    <button class="product-btn" data-name="Queso con Zarzamora" data-price="22" data-stock="15">
+                        <span class="product-btn-name">Queso c/ Zarzamora</span>
+                        <span class="product-btn-price">$22</span>
+                        <span class="product-btn-stock"></span>
+                    </button>
+                    <button class="product-btn" data-name="Oaxaqueños" data-price="22" data-stock="15">
+                        <span class="product-btn-name">Oaxaqueños</span>
+                        <span class="product-btn-price">$22</span>
+                        <span class="product-btn-stock"></span>
+                    </button>
+                    <button class="product-btn" data-name="Verdolagas" data-price="22" data-stock="15">
+                        <span class="product-btn-name">Verdolagas</span>
+                        <span class="product-btn-price">$22</span>
+                        <span class="product-btn-stock"></span>
+                    </button>
+                    <button class="product-btn" data-name="Atole Chico" data-price="15" data-stock="30">
+                        <span class="product-btn-name">Atole Chico</span>
+                        <span class="product-btn-price">$15</span>
+                        <span class="product-btn-stock"></span>
+                    </button>
+                    <button class="product-btn" data-name="Atole Mediano" data-price="20" data-stock="30">
+                        <span class="product-btn-name">Atole Mediano</span>
+                        <span class="product-btn-price">$20</span>
+                        <span class="product-btn-stock"></span>
+                    </button>
+                    <button class="product-btn" data-name="Atole Grande" data-price="45" data-stock="20">
+                        <span class="product-btn-name">Atole Grande</span>
+                        <span class="product-btn-price">$45</span>
+                        <span class="product-btn-stock"></span>
+                    </button>
+                    <button class="product-btn" data-name="Pan" data-price="3" data-stock="50">
+                        <span class="product-btn-name">Pan</span>
+                        <span class="product-btn-price">$3</span>
+                        <span class="product-btn-stock"></span>
+                    </button>
+                </div>
+            </section>
+            
+            <section id="summary">
+                <h2>Resumen de Compra</h2>
+                <ul id="product-list">
+                    <!-- Los productos agregados aparecerán aquí -->
+                </ul>
+                <div id="total-container">
+                    <p>Total:</p>
+                    <p>$<span id="total-price">0.00</span></p>
+                </div>
+                <button id="finalize-btn">Finalizar Venta</button>
+            </section>
+
+            <section id="history">
+                <h2>Historial de Ventas</h2>
+                <div id="history-summary">
+                    <!-- El total de ventas aparecerá aquí -->
+                </div>
+                <ul id="history-list">
+                    <!-- Historial de ventas individuales aparecerá aquí -->
+                </ul>
+                <button id="clear-history-btn">Limpiar Historial</button>
+            </section>
+        </main>
+    </div>
+
+    <div id="stock-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <h2>Editar Inventario</h2>
+            <form id="stock-edit-form">
+                <div id="stock-editor-list">
+                    <!-- Stock edit fields will be injected here by JS -->
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="cancel-stock-edit">Cancelar</button>
+                    <button type="submit">Guardar Cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
